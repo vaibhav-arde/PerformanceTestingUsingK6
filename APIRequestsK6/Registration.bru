@@ -1,0 +1,43 @@
+meta {
+  name: Registration
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/user/register/
+  body: formUrlEncoded
+  auth: none
+}
+
+body:json {
+  {
+    "username": {{username}},
+    "password":"test"
+  }
+}
+
+body:form-urlencoded {
+  username: {{username}}
+  password: test
+}
+
+assert {
+  res.body.username: contains test_
+  res.body.first_name: isString
+  res.body.last_name: isString
+  res.body.email: isString
+}
+
+script:pre-request {
+  let name = "test_"+ Date.now()
+  // vars.name = "test_"+ Date.now()
+  
+  bru.setEnvVar("username",name)
+  
+  // export default function () {
+  //     return {
+  //         name: "test_" + Date.now()
+  //     };
+  // }
+}

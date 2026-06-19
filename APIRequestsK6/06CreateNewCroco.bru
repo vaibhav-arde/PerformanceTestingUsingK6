@@ -1,0 +1,29 @@
+meta {
+  name: 06CreateNewCroco
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://test-api.k6.io/my/crocodiles/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name":"TestCroco",
+    "sex":"M",
+    "date_of_birth":"2000-03-13"
+  }
+}
+
+script:post-response {
+  const response = res.getBody();
+  const id = response.id
+  bru.setEnvVar("id",id)
+}

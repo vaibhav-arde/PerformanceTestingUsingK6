@@ -1,0 +1,23 @@
+meta {
+  name: 08PutRequest
+  type: http
+  seq: 7
+}
+
+put {
+  url: https://test-api.k6.io/my/crocodiles/{{id}}/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "name":"UpdatedTestCroco",
+    "sex":"F",
+    "date_of_birth":"2000-03-13"
+  }
+}

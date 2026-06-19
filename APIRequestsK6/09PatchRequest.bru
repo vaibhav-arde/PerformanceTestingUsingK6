@@ -1,0 +1,21 @@
+meta {
+  name: 09PatchRequest
+  type: http
+  seq: 8
+}
+
+patch {
+  url: https://test-api.k6.io/my/crocodiles/{{id}}/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "sex": "M"
+  }
+}

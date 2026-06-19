@@ -1,0 +1,15 @@
+meta {
+  name: 09DeleteRequest
+  type: http
+  seq: 9
+}
+
+delete {
+  url: https://test-api.k6.io/my/crocodiles/{{id}}/
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
